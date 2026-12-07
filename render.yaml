@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: common-table-food-sharing
+    runtime: node
+    region: singapore
+    plan: starter
+    buildCommand: npm run check
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: common-table-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_PATH
+        value: /var/data/commontable.sqlite

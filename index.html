@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f2" />
+    <meta name="description" content="Share surplus food with local organizations and neighbors before it goes to waste." />
+    <title>Common Table — Good food, shared locally</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Common Table home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 27s-11-6.2-11-14a6.1 6.1 0 0 1 11-3.7A6.1 6.1 0 0 1 27 13c0 7.8-11 14-11 14Z" fill="currentColor"/><path d="M10 17c3.4-.2 6.2-2.8 6.8-6.1M16.8 15.2c1.4 1.8 3.3 2.8 5.2 3" stroke="#F7F8F2" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </span>
+        <span>common<span class="brand-light">table</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#discover">Discover food</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+        <a class="nav-link" href="#impact">Our impact</a>
+      </nav>
+      <div class="topbar-actions">
+        <span class="account-role" id="account-role">Guest</span>
+        <button class="button button-outline auth-button" id="auth-button">Sign in</button>
+        <button class="button button-primary header-cta" id="header-cta">
+          <span class="button-plus" aria-hidden="true">+</span> Share food
+        </button>
+        <button class="mobile-menu" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> GOOD FOOD SHOULD GO FURTHER</div>
+          <h1>Make a little extra<br />go <span class="headline-accent">a long way.</span></h1>
+          <p class="hero-description">A neighborhood network connecting good food with the people who need it. Share your surplus, find a nearby donation, and help make waste a thing of the past.</p>
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="#discover">Find food near you <span aria-hidden="true">↗</span></a>
+            <button class="button button-outline button-large" id="hero-share">I have food to share</button>
+          </div>
+          <div class="community-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar avatar-one">M</span><span class="avatar avatar-two">J</span><span class="avatar avatar-three">A</span><span class="avatar avatar-four">S</span>
+            </div>
+            <p><strong>Good food, good neighbors.</strong><br /><span>Join 1,200+ local changemakers</span></p>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image" role="img" aria-label="A table filled with fresh ingredients ready to be shared"></div>
+          <div class="floating-note note-top"><span class="note-icon leaf-icon">✳</span><span><strong>Fresh food,</strong><br />right around the corner</span></div>
+          <div class="floating-note note-bottom"><span class="note-icon heart-icon">♥</span><span><strong>Every share</strong><br />makes a difference</span></div>
+          <div class="hero-sticker"><span>GOOD<br />FOOD</span><span class="sticker-star">✳</span><span>SHARED<br />LOCALLY</span></div>
+        </div>
+        <div class="hero-bottom-line"><span>01 — A simpler way to share</span><span>MADE FOR THE WHOLE COMMUNITY <span class="line-arrow">↘</span></span></div>
+      </section>
+
+      <section class="impact-strip" id="impact" aria-label="Community impact">
+        <div class="impact-intro"><span class="tiny-label">SMALL ACTS, BIG IMPACT</span><p>Better together.<br /><strong>Every single day.</strong></p></div>
+        <div class="impact-stat"><span class="stat-icon">↗</span><strong id="impact-meals">0</strong><span>available donations</span></div>
+        <div class="impact-stat"><span class="stat-icon">⌖</span><strong id="impact-partners">0</strong><span>community members</span></div>
+        <div class="impact-stat"><span class="stat-icon">♧</span><strong id="impact-co2">0</strong><span>completed pickups</span></div>
+        <div class="impact-note"><span class="note-spark">✳</span><p>Good food has a place<br />at every table.</p></div>
+      </section>
+
+      <section class="discover-section" id="discover">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow section-eyebrow"><span class="eyebrow-dot"></span> YOUR NEIGHBORHOOD, RECONNECTED</div>
+            <h2>There’s good food<br class="mobile-break" /> <span class="serif-accent">around the corner.</span></h2>
+          </div>
+          <div class="location-control"><span aria-hidden="true">⌖</span><label for="location-filter">Showing food in</label><select id="location-filter"><option value="all">All India</option></select></div>
+        </div>
+
+        <div class="listing-toolbar">
+          <div class="listing-intro"><h3>Available to share <span id="listing-count" class="count-pill">0</span></h3><p>Fresh finds from your local community</p></div>
+          <div class="filters">
+            <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search listings</span><input id="search-input" type="search" placeholder="Search food or location" /></label>
+            <label class="select-filter"><span class="sr-only">Filter by food type</span><select id="category-filter"><option value="all">All food</option><option value="Produce">Produce</option><option value="Prepared">Prepared meals</option><option value="Bakery">Bakery</option><option value="Dairy">Dairy &amp; chilled</option><option value="Pantry">Pantry</option></select></label>
+            <button class="filter-toggle" id="available-toggle" aria-pressed="false"><span class="toggle-dot"></span> Available now</button>
+          </div>
+        </div>
+        <div class="category-chips" role="group" aria-label="Quick food filters">
+          <button class="category-chip selected" data-category="all"><span>✳</span> Everything</button>
+          <button class="category-chip" data-category="Produce"><span>♧</span> Fresh produce</button>
+          <button class="category-chip" data-category="Prepared"><span>◒</span> Ready to eat</button>
+          <button class="category-chip" data-category="Bakery"><span>⌁</span> Bakery</button>
+          <button class="category-chip" data-category="Dairy"><span>◌</span> Chilled</button>
+        </div>
+        <section class="india-explorer" aria-labelledby="india-map-title">
+          <div class="map-heading">
+            <div><div class="tiny-label">FOOD SHARED ACROSS INDIA</div><h3 id="india-map-title">Find it on the map.</h3><p>Choose a city or explore donations across the country.</p></div>
+            <button class="button button-outline locate-button" id="locate-button" type="button"><span aria-hidden="true">⌖</span> Use my location</button>
+          </div>
+          <div class="map-content">
+            <div class="india-map-frame" id="india-map-frame">
+              <div class="map-surface" id="map-surface">
+                <svg class="india-map-svg" viewBox="0 0 760 660" role="img" aria-labelledby="india-map-svg-title">
+                  <title id="india-map-svg-title">Map of India with food donation locations</title>
+                  <defs>
+                    <pattern id="map-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#d3dfd1"/></pattern>
+                    <linearGradient id="land-fill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#e4eddf"/><stop offset="1" stop-color="#cfdcc9"/></linearGradient>
+                  </defs>
+                  <rect width="760" height="660" fill="#edf3ee"/>
+                  <rect width="760" height="660" fill="url(#map-dots)" opacity=".55"/>
+                  <path class="india-land-shadow" d="M56 265 90 223 122 210 137 166 171 138 185 103 220 119 246 159 263 196 285 222 325 234 358 251 386 279 414 289 439 273 462 280 487 304 511 316 535 339 550 358 570 367 588 353 607 363 626 349 649 363 666 391 651 414 626 411 610 430 586 424 569 448 543 446 520 469 492 453 470 469 447 485 428 508 404 529 384 561 360 594 342 574 326 540 310 520 298 492 277 471 262 439 236 419 216 395 193 375 171 350 145 336 122 320 101 304 77 293Z"/>
+                  <path class="india-land" d="M56 265 90 223 122 210 137 166 171 138 185 103 220 119 246 159 263 196 285 222 325 234 358 251 386 279 414 289 439 273 462 280 487 304 511 316 535 339 550 358 570 367 588 353 607 363 626 349 649 363 666 391 651 414 626 411 610 430 586 424 569 448 543 446 520 469 492 453 470 469 447 485 428 508 404 529 384 561 360 594 342 574 326 540 310 520 298 492 277 471 262 439 236 419 216 395 193 375 171 350 145 336 122 320 101 304 77 293Z"/>
+                  <path class="map-river" d="M189 104C252 122 276 189 326 229s100 46 145 69 70 42 100 50"/>
+                  <path class="map-river" d="M423 295c36 16 45 39 67 52s47 23 62 43"/>
+                  <text class="map-label" x="85" y="254">RAJASTHAN</text><text class="map-label" x="277" y="337">MADHYA PRADESH</text>
+                  <text class="map-label" x="375" y="405">MAHARASHTRA</text><text class="map-label" x="498" y="358">WEST BENGAL</text>
+                  <text class="map-label" x="374" y="524">KARNATAKA</text><text class="map-label" x="420" y="570">TAMIL NADU</text>
+                  <text class="map-country-label" x="314" y="452">INDIA</text>
+                  <path class="india-island" d="M530 550c7 5 7 11 2 17m3 9c5 7 4 12-1 16"/>
+                  <path class="india-island" d="M470 468c-3 5-2 9 2 12m-5 7c-2 5-1 8 3 10"/>
+                </svg>
+                <div class="map-markers" id="map-markers" aria-label="Donation locations"></div>
+              </div>
+              <div class="map-zoom-controls"><button type="button" id="zoom-in" aria-label="Zoom in">+</button><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="zoom-reset" aria-label="Reset map zoom">↺</button></div>
+              <div class="map-attribution">Illustrative India map · city-level donation locations</div>
+            </div>
+            <aside class="map-side-panel">
+              <div class="map-side-top"><span class="tiny-label">CURRENT VIEW</span><span class="india-flag" aria-label="India">🇮🇳</span></div>
+              <h4 id="selected-region">All India</h4>
+              <p id="map-result-summary">Loading food donations across India…</p>
+              <div class="map-region-list">
+                <span class="tiny-label">CITIES WITH FOOD</span>
+                <div class="map-city-chips" id="map-city-chips"></div>
+              </div>
+              <div class="map-legend"><span><i class="legend-dot"></i> Donations available</span><span><i class="legend-dot legend-reserved"></i> Reserved for pickup</span></div>
+            </aside>
+          </div>
+        </section>
+        <div class="listing-grid" id="listing-grid" aria-live="polite"></div>
+        <div class="empty-state hidden" id="empty-state"><span class="empty-icon">⌕</span><h3>No matching food just yet</h3><p>Try a different search or check back soon — new donations are added every day.</p><button class="button button-outline" id="clear-filters">Clear filters</button></div>
+        <div class="browse-footer"><span>Showing <strong id="shown-count">0</strong> of <strong id="total-count">0</strong> local donations</span><span>New food added daily <span class="browse-spark">✳</span></span></div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-heading"><div class="eyebrow"><span class="eyebrow-dot"></span> GOOD THINGS, MADE SIMPLE</div><h2>Food finds its way.<br /><span class="serif-accent">So can you.</span></h2><p>Three simple steps. A whole lot less waste.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><span class="step-illustration">♧</span><h3>Someone shares</h3><p>A restaurant, shop, hotel, or neighbor posts good food they can’t use in time.</p><span class="step-arrow">↗</span></article>
+          <article class="step-card"><span class="step-number">02</span><span class="step-illustration">⌖</span><h3>You find your match</h3><p>Local NGOs and community groups browse what’s nearby and reserve what they need.</p><span class="step-arrow">↗</span></article>
+          <article class="step-card"><span class="step-number">03</span><span class="step-illustration">♡</span><h3>Good food gets shared</h3><p>Arrange a pickup, get it to your community, and keep perfectly good food in play.</p><span class="step-arrow">↗</span></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">♡</span><span>common<span class="brand-light">table</span></span></a><p>Good food belongs in good hands.</p><span>Made for neighbors, by neighbors <span class="footer-heart">♥</span></span></footer>
+
+    <dialog class="donation-dialog" id="donation-dialog" aria-labelledby="dialog-title">
+      <form id="donation-form" method="dialog">
+        <div class="dialog-heading"><div><span class="tiny-label">PASS IT ON</span><h2 id="dialog-title">Share good food.</h2><p>Tell your neighbors what you have to give.</p></div><button class="dialog-close" type="button" aria-label="Close dialog">×</button></div>
+        <div class="form-grid">
+          <label class="form-field form-full">Food name<input name="title" required maxlength="70" placeholder="e.g. Seasonal vegetable boxes" /></label>
+          <label class="form-field">Food type<select name="category" required><option value="Produce">Fresh produce</option><option value="Prepared">Prepared meals</option><option value="Bakery">Bakery</option><option value="Dairy">Dairy &amp; chilled</option><option value="Pantry">Pantry</option></select></label>
+          <label class="form-field">Quantity<input name="quantity" required maxlength="40" placeholder="e.g. 12 boxes" /></label>
+          <label class="form-field">City in India<select name="city" id="donation-city" required><option value="">Choose a city</option></select></label>
+          <label class="form-field">Pickup address / area<input name="location" required maxlength="100" placeholder="e.g. Indiranagar, 12th Main Road" /></label>
+          <label class="form-field">Pickup by<input name="pickup" type="datetime-local" required /></label>
+          <label class="form-field form-full">A little more about the food<textarea name="description" rows="3" maxlength="220" placeholder="Ingredients, storage notes, or anything else to know…"></textarea></label>
+        </div>
+        <p class="form-error hidden" id="form-error" role="alert"></p>
+        <div class="dialog-actions"><button class="button button-outline dialog-cancel" type="button">Cancel</button><button class="button button-primary" type="submit">Post donation <span aria-hidden="true">↗</span></button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

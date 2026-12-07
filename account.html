@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8f2" />
+    <title>Sign in — Common Table</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="account.css" />
+    <script src="account.js" defer></script>
+  </head>
+  <body>
+    <main class="account-page">
+      <section class="account-story" aria-label="About Common Table">
+        <a class="brand" href="/" aria-label="Common Table home">
+          <span class="brand-mark" aria-hidden="true">♡</span>
+          <span>common<span class="brand-light">table</span></span>
+        </a>
+        <div class="story-copy">
+          <span class="eyebrow"><i></i> GOOD FOOD, SHARED LOCALLY</span>
+          <h1>A seat at the table<br />starts <em>right here.</em></h1>
+          <p>Sign in with your email to find local food, share a surplus, and get it to people who can use it.</p>
+        </div>
+        <div class="story-note"><span>✳</span><p>Every good meal starts<br />with a neighbor.</p></div>
+        <span class="story-index">COMMON TABLE · INDIA</span>
+      </section>
+
+      <section class="account-form-panel" aria-labelledby="account-heading">
+        <a class="back-link" href="/">← Back to food listings</a>
+        <div class="form-wrap">
+          <div class="form-intro">
+            <span class="eyebrow"><i></i> YOUR COMMUNITY, ONE TABLE</span>
+            <h2 id="account-heading">Welcome back.</h2>
+            <p id="account-subtitle">Sign in with the email address on your account.</p>
+          </div>
+          <div class="account-tabs" role="tablist" aria-label="Account options">
+            <button type="button" class="account-tab active" id="login-tab" role="tab" aria-selected="true">Sign in</button>
+            <button type="button" class="account-tab" id="register-tab" role="tab" aria-selected="false">Create account</button>
+          </div>
+          <form id="account-form" novalidate>
+            <label class="account-field hidden" id="name-field">Your name or organization
+              <input name="name" type="text" maxlength="80" autocomplete="name" placeholder="e.g. Green Fork Community Kitchen" />
+            </label>
+            <label class="account-field">Email address
+              <input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.org" />
+            </label>
+            <label class="account-field">Password
+              <input name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password" placeholder="At least 8 characters" />
+              <span class="field-help">Your email is your sign-in and pickup contact.</span>
+            </label>
+            <label class="account-field hidden" id="role-field">I’m joining as
+              <select name="role">
+                <option value="ngo">NGO / community organization</option>
+                <option value="donor">Restaurant, hotel, shop, or household donor</option>
+              </select>
+            </label>
+            <p class="form-message hidden" id="form-message" role="alert"></p>
+            <button class="submit-button" id="submit-button" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="account-footer"><span class="footer-leaf">✳</span><p>Good food belongs in good hands.<br /><span>Your account connects you with your local community.</span></p></div>
+          <section class="signed-in-panel hidden" id="signed-in-panel">
+            <span class="signed-in-mark">✓</span>
+            <h3>You’re already signed in.</h3>
+            <p id="signed-in-description"></p>
+            <a class="submit-button continue-button" href="/">Continue to Common Table <span aria-hidden="true">↗</span></a>
+            <button class="signout-link" id="signout-button" type="button">Sign out</button>
+          </section>
+        </div>
+        <p class="legal-note">By continuing, you agree to use the platform to coordinate safe, respectful food sharing.</p>
+      </section>
+    </main>
+  </body>
+</html>
