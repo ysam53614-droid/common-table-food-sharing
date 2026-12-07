@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "check": "node --check server.js && node --check app.js && node --check account.js"
+    "build:pages": "node build-pages.js",
+    "check": "node --check server.js && node --check app.js && node --check account.js && node --check demo-data.js && node --check build-pages.js"
   },
   "engines": {
     "node": ">=22.5.0"

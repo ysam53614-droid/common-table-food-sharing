@@ -1,4 +1,6 @@
 const API_BASE = "/api";
+const STATIC_DEMO = window.COMMON_TABLE_STATIC_DEMO === true;
+const DEMO_DATA = window.COMMON_TABLE_DEMO_DATA;
 const grid = document.querySelector("#listing-grid");
 const searchInput = document.querySelector("#search-input");
 const categoryFilter = document.querySelector("#category-filter");
@@ -68,6 +70,7 @@ function getVisibleDonations() {
 }
 
 function cardAction(item) {
+  if (STATIC_DEMO) return { text: "Preview only — reservations are disabled", disabled: true, action: "" };
   if (item.status === "picked_up") return { text: "Picked up", disabled: true, action: "" };
   if (currentUser?.role === "ngo" && item.status === "available") {
     return { text: "Reserve this food ↗", disabled: false, action: "claim" };
@@ -284,6 +287,10 @@ function createLocalDateTime() {
 }
 
 function goToAccount(mode = "login", role, message) {
+  if (STATIC_DEMO) {
+    showToast("This public preview is read-only. Sign-in and account features need the full app server.");
+    return;
+  }
   const params = new URLSearchParams({ mode });
   if (role) params.set("role", role);
   if (message) params.set("message", message);
@@ -314,6 +321,10 @@ document.querySelector("#hero-share").addEventListener("click", openDonationDial
 document.querySelector(".dialog-close").addEventListener("click", () => donationDialog.close());
 document.querySelector(".dialog-cancel").addEventListener("click", () => donationDialog.close());
 document.querySelector("#auth-button").addEventListener("click", async () => {
+  if (STATIC_DEMO) {
+    showToast("This public preview does not support accounts. Listings shown here are examples.");
+    return;
+  }
   if (!currentUser) {
     goToAccount("login");
     return;
@@ -436,6 +447,10 @@ document.querySelectorAll(".nav-link").forEach((link) => {
 grid.addEventListener("click", async (event) => {
   const saveButton = event.target.closest("[data-save]");
   if (saveButton) {
+    if (STATIC_DEMO) {
+      showToast("Saving listings is unavailable in this read-only preview.");
+      return;
+    }
     if (!currentUser) {
       goToAccount("login", undefined, "Sign in to save food listings.");
       return;
@@ -524,6 +539,20 @@ donationForm.addEventListener("submit", async (event) => {
 
 async function initialize() {
   document.querySelector('[name="pickup"]').min = createLocalDateTime();
+  if (STATIC_DEMO) {
+    currentUser = null;
+    cities = DEMO_DATA.cities;
+    donations = DEMO_DATA.donations;
+    populateCityOptions();
+    renderStats({
+      available: donations.filter((donation) => donation.status === "available").length,
+      members: cities.length,
+      pickups: 0
+    });
+    updateAccountUI();
+    renderListings();
+    return;
+  }
   try {
     const [{ user }, cityResult] = await Promise.all([api("/me"), api("/cities")]);
     currentUser = user;

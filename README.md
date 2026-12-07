@@ -12,9 +12,15 @@ No package installation is required. The server uses Node's built-in HTTP, crypt
 
 For development with automatic server restarts, run `npm run dev`. Run `npm run check` to check the JavaScript syntax.
 
-## Public deployment
+## Public GitHub Pages demo
 
-The Render Blueprint in `render.yaml` runs the full application in Singapore with a persistent SQLite data disk and a health check. Connect the GitHub repository to Render and deploy the Blueprint from the Render dashboard. The Starter web service and its 1 GB persistent disk are paid resources (currently about $7.25/month; confirm the latest [Render pricing](https://render.com/pricing) before deploying). GitHub Pages alone cannot run the API or persist accounts and donations.
+The GitHub Actions workflow publishes a static preview at
+`https://ysam53614-droid.github.io/common-table-food-sharing/` after it is enabled
+in the repository's **Settings → Pages** with **GitHub Actions** as the source.
+The preview contains fictional sample listings only. GitHub Pages cannot run
+this app's Node.js API or SQLite database, so sign-in, accounts, posting,
+saving, and reservations are disabled there. Run the full app locally with
+`npm start` to use those server-backed features.
 
 ## Use the site
 
