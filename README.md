@@ -19,7 +19,8 @@ The GitHub Actions workflow publishes a static preview at
 in the repository's **Settings → Pages** with **GitHub Actions** as the source.
 The preview contains fictional sample listings only. GitHub Pages cannot run
 this app's Node.js API or SQLite database, so sign-in, accounts, posting,
-saving, and reservations are disabled there. Run the full app locally with
+saving, and reservations are disabled there. A disabled sign-in-page preview
+is provided and does not accept or store credentials. Run the full app locally with
 `npm start` to use those server-backed features.
 
 ## Use the site

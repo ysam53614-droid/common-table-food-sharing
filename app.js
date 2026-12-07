@@ -288,7 +288,7 @@ function createLocalDateTime() {
 
 function goToAccount(mode = "login", role, message) {
   if (STATIC_DEMO) {
-    showToast("This public preview is read-only. Sign-in and account features need the full app server.");
+    window.location.assign("./account.html");
     return;
   }
   const params = new URLSearchParams({ mode });
@@ -322,7 +322,7 @@ document.querySelector(".dialog-close").addEventListener("click", () => donation
 document.querySelector(".dialog-cancel").addEventListener("click", () => donationDialog.close());
 document.querySelector("#auth-button").addEventListener("click", async () => {
   if (STATIC_DEMO) {
-    showToast("This public preview does not support accounts. Listings shown here are examples.");
+    window.location.assign("./account.html");
     return;
   }
   if (!currentUser) {
